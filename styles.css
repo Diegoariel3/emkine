@@ -1,3 +1,50 @@
+/* ============ GALERÍA DEL ESPACIO ============ */
+.space-gallery { padding: 6rem 0; background: var(--bone); text-align: center; }
+.space-gallery-heading { max-width: 744px; padding: 0 2rem; margin: 0 auto 2.5rem; }
+.space-gallery-heading .section-title { margin-bottom: 1rem; }
+.space-gallery-heading p { font-size: 1.05rem; }
+.space-carousel { max-width: 900px; margin: auto; }
+.space-carousel-stage { display: grid; gap: 2rem; }
+.space-slide { margin: 0; }
+.space-slide img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; }
+.space-slide figcaption { margin-top: 1rem; font-size: 1rem; }
+.space-carousel.is-ready .space-carousel-stage { display: block; position: relative; height: clamp(390px, 46vw, 550px); overflow: hidden; touch-action: pan-y pinch-zoom; }
+.space-carousel.is-ready .space-slide { position: absolute; left: 50%; top: 0; width: clamp(240px, 30vw, 360px); transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1), opacity 500ms cubic-bezier(0.23, 1, 0.32, 1); }
+.space-carousel.is-ready .space-slide[data-position="active"] { transform: translateX(-50%); z-index: 2; opacity: 1; }
+.space-carousel.is-ready .space-slide[data-position="previous"] { transform: translateX(-105%) scale(.86); z-index: 1; opacity: .45; cursor: pointer; }
+.space-carousel.is-ready .space-slide[data-position="next"] { transform: translateX(5%) scale(.86); z-index: 1; opacity: .45; cursor: pointer; }
+.space-carousel.is-ready .space-slide:not([data-position="active"]) figcaption { visibility: hidden; }
+.space-carousel.is-ready .space-slide:not([data-position="active"]) img { filter: blur(3px); }
+.space-carousel.is-ready .space-slide img { cursor: zoom-in; }
+.space-slide img:focus-visible { outline: 3px solid #665239; outline-offset: -5px; }
+body.space-preview-open { overflow: hidden; }
+.space-preview { position: fixed; inset: 0; margin: auto; padding: 1rem; border: 0; border-radius: 24px; background: var(--bone); color: var(--dark); width: fit-content; max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; }
+.space-preview::backdrop { background: rgb(0 0 0 / .75); }
+.space-preview figure { margin: 0; }
+.space-preview img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 10rem); object-fit: contain; border-radius: 12px; }
+.space-preview figcaption { text-align: center; margin-top: .75rem; }
+.space-preview-close { display: block; margin: 0 0 .5rem auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--beige); color: var(--dark); font-size: 2rem; line-height: 1; cursor: pointer; }
+.space-preview-close:focus-visible { outline: 3px solid #665239; outline-offset: 3px; }
+.space-carousel-controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
+.space-arrow { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--beige); color: var(--dark); font-size: 1.5rem; cursor: pointer; }
+.space-dots { display: flex; align-items: center; }
+.space-dots button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.space-dots button::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #827563; }
+.space-dots button[aria-current="true"]::after { width: 24px; border-radius: 8px; background: var(--dark); }
+.space-carousel:focus-visible, .space-carousel button:focus-visible, .space-gallery-link:focus-visible { outline: 3px solid #665239; outline-offset: 5px; }
+.space-gallery-link { display: inline-block; margin-top: 1.5rem; text-decoration: underline; text-underline-offset: 5px; }
+.space-gallery-link span { margin-left: .4rem; }
+.space-carousel-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (hover: hover) and (pointer: fine) { .space-arrow:hover { background: var(--sand); } }
+@media (max-width: 600px) {
+  .space-gallery { padding: 4rem 0; }
+  .space-gallery-heading { margin-bottom: 2rem; }
+  .space-carousel.is-ready .space-carousel-stage { height: 380px; }
+  .space-carousel.is-ready .space-slide { width: min(240px, 70vw); }
+  .space-slide img { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .space-carousel.is-ready .space-slide { transition: none; } }
+
 /* ============ RESET & BASE ============ */
 *,
 *::before,
